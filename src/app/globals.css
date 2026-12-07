@@ -560,10 +560,17 @@ button:disabled {
 
 .login__forgot {
   display: block;
+  width: 100%;
   margin-top: 22px;
+  padding: 0;
+  border: none;
+  background: transparent;
   color: #2b75d6;
+  font-family: inherit;
   font-size: 14px;
+  text-align: center;
   text-decoration: none;
+  cursor: pointer;
 }
 
 .login__signup--wrapper {
@@ -573,13 +580,26 @@ button:disabled {
 }
 
 .login__signup {
+  padding: 0;
+  border: none;
+  background: transparent;
   color: #2b75d6;
+  font-family: inherit;
   font-size: 14px;
+  text-align: center;
   text-decoration: none;
+  cursor: pointer;
 }
 
 .login__submit {
   margin-top: 6px;
+}
+
+.login__error {
+  margin-top: 12px;
+  color: #d93025;
+  font-size: 13px;
+  line-height: 1.4;
 }
 
 /* SELECTED BOOK */
@@ -644,6 +664,115 @@ button:disabled {
   font-weight: 700;
   color: #032b41;
   margin-bottom: 20px;
+}
+
+/* BOOK CARDS */
+
+.recommended {
+  margin: 24px 82px 0;
+}
+
+.suggested {
+  margin: 48px 82px 0;
+}
+
+.recommended h2,
+.suggested h2 {
+  font-size: 20px;
+  color: #032b41;
+  margin-bottom: 8px;
+}
+
+.recommended__description,
+.suggested__description {
+  font-size: 16px;
+  font-weight: 300;
+  color: #2f3234;
+  margin-bottom: 20px;
+}
+
+.recommended__books,
+.suggested__books {
+  display: flex;
+  gap: 10px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.book-card {
+  position: relative;
+  display: block;
+  flex: 0 0 212px;
+  width: 212px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.book-card__cover {
+  position: relative;
+  width: 200px;
+  height: 180px;
+  margin-bottom: 12px;
+}
+
+.book-card__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.book-card__premium {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 5px 9px;
+  border-radius: 3px;
+  background: #032b41;
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.book-card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.book-card__author {
+  font-size: 14px;
+  font-weight: 400;
+  color: #899399;
+  margin-bottom: 8px;
+}
+
+.book-card__subtitle {
+  font-size: 14px;
+  font-weight: 400;
+  color: #3e4a4f;
+  margin-bottom: 8px;
+}
+
+.book-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #77838a;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.book-card__meta svg {
+  flex-shrink: 0;
+}
+
+.book-card__meta svg:nth-of-type(2) {
+  margin-left: 6px;
+}
+
+.suggested__books {
+  margin-bottom: 60px;
 }
 
 /* APP LAYOUT */

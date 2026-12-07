@@ -1,5 +1,6 @@
 "use client";
-
+import { signOut } from "firebase/auth";
+import { auth } from "../lib/firebase";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -12,8 +13,16 @@ import {
   HiOutlineLogout,
 } from "react-icons/hi";
 
-export default function Sidebar({ onLoginClick }) {
+export default function Sidebar({ user, onLoginClick }) {
   const pathname = usePathname();
+
+  const handleLogout = async () => {
+    try{
+      await signOut(auth);
+    } catch (error) {
+      console.error("Logout failed", error);
+    }
+  }
 
   return (
     <aside className="sidebar">
@@ -72,10 +81,10 @@ export default function Sidebar({ onLoginClick }) {
 
           <button
             className="sidebar__link"
-            onClick={onLoginClick}
+            onClick={user ? handleLogout : onLoginClick}
           >
             <HiOutlineLogout />
-            <span>Login</span>
+            <span>{user ? "Logout" : "Login"}</span>
           </button>
         </div>
       </nav>

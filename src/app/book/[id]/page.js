@@ -14,6 +14,7 @@ export default async function BookPage({ params }) {
   );
   const book = await response.json();
   console.log(book);
+  console.log("Book image URL:", book.imageLink);
 
   return (
     <main className="book">

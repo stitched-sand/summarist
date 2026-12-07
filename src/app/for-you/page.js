@@ -1,31 +1,69 @@
+import BookCard from "../../components/BookCard";
+
 export default async function ForYou() {
+  const [selectedResponse, recommendedResponse, suggestedResponse] =
+    await Promise.all([
+      fetch(
+        "https://us-central1-summaristt.cloudfunctions.net/getBooks?status=selected",
+      ),
+      fetch(
+        "https://us-central1-summaristt.cloudfunctions.net/getBooks?status=recommended",
+      ),
+      fetch(
+        "https://us-central1-summaristt.cloudfunctions.net/getBooks?status=suggested",
+      ),
+    ]);
 
-  const response = await fetch(
-    "https://us-central1-summaristt.cloudfunctions.net/getBooks?status=selected"
-  );
+  const [selectedBooks, recommendedBooks, suggestedBooks] = await Promise.all([
+    selectedResponse.json(),
+    recommendedResponse.json(),
+    suggestedResponse.json(),
+  ]);
 
-  const selectedBooks = await response.json();
   const selectedBook = selectedBooks[0];
+
+  console.log("Selected book:", selectedBook);
+  console.log("Recommended books:", recommendedBooks);
+  console.log("Suggested books:", suggestedBooks);
+
   return (
     <main>
       <section className="selected">
         <h1>Selected just for you</h1>
 
         <div className="selected__book">
-            <div className="selected__subtitle">
+          <div className="selected__subtitle">
             <p>{selectedBook.subTitle}</p>
-            </div>
+          </div>
 
-            <div className="selected__cover">
-            <img 
-            src={selectedBook.imageLink}
-            alt={selectedBook.title}
-            />
-            </div>
-            <div className="selected__details">
+          <div className="selected__cover">
+            <img src={selectedBook.imageLink} alt={selectedBook.title} />
+          </div>
+          <div className="selected__details">
             <h2>{selectedBook.title}</h2>
             <p>{selectedBook.author}</p>
-            </div>
+          </div>
+        </div>
+      </section>
+      <section className="recommended">
+        <h2>Recommended For You</h2>
+        <p className="recommended__description">We think you'll like these</p>
+
+        <div className="recommended__books">
+          {recommendedBooks.map((book) => (
+            <BookCard key={book.id} book={book} />
+          ))}
+        </div>
+      </section>
+
+      <section className="suggested">
+        <h2>Suggested Books</h2>
+        <p className="suggested__description">Browse those books</p>
+
+        <div className="suggested__books">
+          {suggestedBooks.map((book) => (
+            <BookCard key={book.id} book={book} />
+          ))}
         </div>
       </section>
     </main>
