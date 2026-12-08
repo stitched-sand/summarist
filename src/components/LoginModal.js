@@ -139,7 +139,7 @@ export default function LoginModal({ onClose }) {
                 type="email"
                 placeholder="Email address"
                 value={email}
-                onChange={() => setEmail(event.target.value)}
+                onChange={(event) => setEmail(event.target.value)}
               />
               <input
                 type="password"
