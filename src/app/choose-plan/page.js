@@ -12,6 +12,33 @@ export default function ChoosePlan() {
       ? "Start your free 7-day trial"
       : "Start your first month";
 
+  const handleLoginSuccess = async (user) => {
+    try {
+      const idToken = await user.getIdToken();
+
+      const response = await fetch("/api/create-checkout-session", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${idToken}`,
+        },
+        body: JSON.stringify({
+          plan: selectedPlan,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Unable to start checkout.");
+      }
+
+      window.location.href = data.url;
+    } catch (error) {
+      console.error("Checkout failed:", error);
+    }
+  };
+
   return (
     <>
       <main className="pricing">
@@ -38,7 +65,9 @@ export default function ChoosePlan() {
               {ctaText}
             </button>{" "}
             <p className="pricing__cta-guarantee">
-              30-day money back guarantee, no questions asked.
+              {selectedPlan === "yearly"
+                ? "Cancel your trial at any time before it ends, and you won’t be charged."
+                : "30-day money back guarantee, no questions asked."}
             </p>
           </div>
           <section className="pricing__benefits">
@@ -263,8 +292,11 @@ export default function ChoosePlan() {
         <p className="pricing__footer-copyright">Copyright © 2023 Summarist.</p>
       </footer>
       {showLoginModal && (
-  <LoginModal onClose={() => setShowLoginModal(false)} />
-)}
+        <LoginModal
+          onClose={() => setShowLoginModal(false)}
+          onLoginSuccess={handleLoginSuccess}
+        />
+      )}
     </>
   );
 }

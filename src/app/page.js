@@ -1,14 +1,15 @@
-"use client"
+"use client";
 import { useState } from "react";
 import { AiFillFileText, AiFillBulb, AiFillAudio } from "react-icons/ai";
 import { BsStarFill, BsStarHalf } from "react-icons/bs";
 import { BiCrown } from "react-icons/bi";
 import { RiLeafLine } from "react-icons/ri";
-import LoginModal from "../components/LoginModal"
+import LoginModal from "../components/LoginModal";
+import { useRouter } from "next/navigation";
 
 export default function Home() {
-
-  const [isLoginOpen, setIsLoginOpen] = useState(false)
+  const router = useRouter();
+  const [isLoginOpen, setIsLoginOpen] = useState(false);
 
   return (
     <>
@@ -22,8 +23,8 @@ export default function Home() {
           <ul className="nav__list--wrapper">
             <li className="nav__list nav__list--login">
               <button
-              className="btn home__cta--btn"
-              onClick={() =>setIsLoginOpen(true)}
+                className="btn home__cta--btn"
+                onClick={() => setIsLoginOpen(true)}
               >
                 Login
               </button>
@@ -54,12 +55,12 @@ export default function Home() {
                   and even people who don’t like to read.
                 </div>
 
-                 <button
-              className="btn home__cta--btn"
-              onClick={() =>setIsLoginOpen(true)}
-              >
-                Login
-              </button>
+                <button
+                  className="btn home__cta--btn"
+                  onClick={() => setIsLoginOpen(true)}
+                >
+                  Login
+                </button>
               </div>
 
               <figure className="landing__image--mask">
@@ -301,8 +302,8 @@ export default function Home() {
 
             <div className="reviews__btn--wrapper">
               <button
-              className="btn home__cta--btn"
-              onClick={() => setIsLoginOpen(true)}
+                className="btn home__cta--btn"
+                onClick={() => setIsLoginOpen(true)}
               >
                 Login
               </button>
@@ -469,11 +470,12 @@ export default function Home() {
         </div>
       </section>
 
-      {
-        isLoginOpen && (
-          <LoginModal onClose={() => setIsLoginOpen(false)}/>
-        )
-      }
+      {isLoginOpen 
+      && (
+      <LoginModal 
+      onClose={() => setIsLoginOpen(false)}
+      onLoginSuccess={() => router.push("/for-you")}
+      />)}
     </>
   );
 }

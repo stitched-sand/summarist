@@ -8,15 +8,16 @@ import {
 import { auth } from "../lib/firebase";
 import { useState } from "react";
 
-export default function LoginModal({ onClose }) {
+export default function LoginModal({ onClose, onLoginSuccess }) {
   const [modalView, setModalView] = useState("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const[authError, setAuthError] = useState("");
+  const [authError, setAuthError] = useState("");
 
   const handleGuestLogin = async () => {
     try {
-      await signInAnonymously(auth);
+      const userCredential = await signInAnonymously(auth);
+      onLoginSuccess?.(userCredential.user);
       onClose();
     } catch (error) {
       console.error("Guest login failed", error);
@@ -27,8 +28,8 @@ export default function LoginModal({ onClose }) {
     try {
       const provider = new GoogleAuthProvider();
 
-      await signInWithPopup(auth, provider);
-
+      const userCredential = await signInWithPopup(auth, provider);
+      onLoginSuccess?.(userCredential.user);
       onClose();
     } catch (error) {
       console.error("Google login failed", error);
@@ -40,7 +41,13 @@ export default function LoginModal({ onClose }) {
     setAuthError("");
 
     try {
-      await signInWithEmailAndPassword(auth, email, password);
+      const userCredential = await signInWithEmailAndPassword(
+        auth,
+        email,
+        password,
+      );
+      onLoginSuccess?.(userCredential.user);
+
       onClose();
     } catch (error) {
       console.error("Email login failed:", error);
@@ -53,7 +60,12 @@ export default function LoginModal({ onClose }) {
     setAuthError("");
 
     try {
-      await createUserWithEmailAndPassword(auth, email, password);
+      const userCredential = await createUserWithEmailAndPassword(
+        auth,
+        email,
+        password,
+      );
+      onLoginSuccess?.(userCredential.user);
       onClose();
     } catch (error) {
       console.error("Email signup failed:", error);
@@ -145,7 +157,7 @@ export default function LoginModal({ onClose }) {
                 type="password"
                 placeholder="password"
                 value={password}
-                onChange={() => setPassword(event.target.value)}
+                onChange={(event) => setPassword(event.target.value)}
               />
               <button type="submit" className="login__submit">
                 Sign up
