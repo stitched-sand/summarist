@@ -24,10 +24,6 @@ export default async function ForYou() {
 
   const selectedBook = selectedBooks[0];
 
-  console.log("Selected book:", selectedBook);
-  console.log("Recommended books:", recommendedBooks);
-  console.log("Suggested books:", suggestedBooks);
-
   return (
     <main>
       <section className="selected">

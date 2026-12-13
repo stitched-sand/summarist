@@ -13,7 +13,6 @@ export default function SearchBar({ onMenuClick }) {
   useEffect(() => {
     const timer = setTimeout(() => {
       setDebouncedSearch(searchTerm);
-      console.log("Debounced search", searchTerm);
     }, 300);
     return () => clearTimeout(timer);
   }, [searchTerm]);
@@ -31,7 +30,6 @@ export default function SearchBar({ onMenuClick }) {
           `https://us-central1-summaristt.cloudfunctions.net/getBooksByAuthorOrTitle?search=${encodeURIComponent(debouncedSearch)}`,
         );
         const books = await response.json();
-        console.log("Search results:", books);
         setSearchResults(books);
       } catch (error) {
         console.error("Failed t fetch book", error);

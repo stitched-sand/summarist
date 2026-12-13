@@ -13,8 +13,6 @@ export default async function BookPage({ params }) {
     `https://us-central1-summaristt.cloudfunctions.net/getBook?id=${id}`,
   );
   const book = await response.json();
-  console.log(book);
-  console.log("Book image URL:", book.imageLink);
 
   return (
     <main className="book">

@@ -18,7 +18,6 @@ export default function BookActions({ bookId, subscriptionRequired }) {
 
   useEffect(() => {
   const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-    console.log("BookActions Firebase user:", currentUser);
 
     setUser(currentUser);
     setAuthChecked(true);
@@ -29,7 +28,7 @@ export default function BookActions({ bookId, subscriptionRequired }) {
 
   function handleBookAction() {
     if (!authChecked) return;
-    console.log("BookActions state:", { authChecked, user });
+
     if (user) {
       router.push(`/player/${bookId}`)
     } else {

@@ -15,15 +15,6 @@ export async function POST(request) {
 
   let decodedToken;
 
-console.log("Firebase key checks:", {
-  loaded: Boolean(process.env.FIREBASE_PRIVATE_KEY),
-  startsCorrectly: process.env.FIREBASE_PRIVATE_KEY?.startsWith(
-    "-----BEGIN PRIVATE KEY-----",
-  ),
-  hasEscapedNewlines: process.env.FIREBASE_PRIVATE_KEY?.includes("\\n"),
-  hasActualNewlines: process.env.FIREBASE_PRIVATE_KEY?.includes("\n"),
-});
-
   try {
     decodedToken = await adminAuth.verifyIdToken(idToken);
   } catch (error) {
