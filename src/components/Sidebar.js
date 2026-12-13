@@ -13,19 +13,19 @@ import {
   HiOutlineLogout,
 } from "react-icons/hi";
 
-export default function Sidebar({ user, onLoginClick }) {
+export default function Sidebar({ user, isOpen, onClose, onLoginClick }) {
   const pathname = usePathname();
 
   const handleLogout = async () => {
-    try{
+    try {
       await signOut(auth);
     } catch (error) {
       console.error("Logout failed", error);
     }
-  }
+  };
 
   return (
-    <aside className="sidebar">
+    <aside className={`sidebar ${isOpen ? "sidebar--open" : ""}`}>
       <div className="sidebar__logo">
         <img src="/assets/logo.png" alt="Summarist" />
       </div>
@@ -34,6 +34,7 @@ export default function Sidebar({ user, onLoginClick }) {
         <div className="sidebar__nav--top">
           <Link
             href="/for-you"
+            onClick={onClose}
             className={`sidebar__link ${
               pathname === "/for-you" ? "sidebar__link--active" : ""
             }`}
@@ -42,15 +43,10 @@ export default function Sidebar({ user, onLoginClick }) {
             <span>For you</span>
           </Link>
 
-          <Link
-            href="/library"
-            className={`sidebar__link ${
-              pathname === "/library" ? "sidebar__link--active" : ""
-            }`}
-          >
+          <button className="sidebar__link sidebar__link--disabled" disabled>
             <HiOutlineBookmark />
             <span>My Library</span>
-          </Link>
+          </button>
 
           <button className="sidebar__link sidebar__link--disabled" disabled>
             <HiOutlinePencilAlt />
@@ -66,6 +62,7 @@ export default function Sidebar({ user, onLoginClick }) {
         <div className="sidebar__nav--bottom">
           <Link
             href="/settings"
+            onClick={onClose}
             className={`sidebar__link ${
               pathname === "/settings" ? "sidebar__link--active" : ""
             }`}
@@ -81,7 +78,10 @@ export default function Sidebar({ user, onLoginClick }) {
 
           <button
             className="sidebar__link"
-            onClick={user ? handleLogout : onLoginClick}
+            onClick={() => {
+              onClose();
+              user ? handleLogout() : onLoginClick();
+            }}
           >
             <HiOutlineLogout />
             <span>{user ? "Logout" : "Login"}</span>

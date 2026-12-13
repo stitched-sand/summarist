@@ -1,4 +1,6 @@
 import BookCard from "../../components/BookCard";
+import Link from "next/link";
+import BookDuration from "../../components/BookDuration";
 
 export default async function ForYou() {
   const [selectedResponse, recommendedResponse, suggestedResponse] =
@@ -42,6 +44,16 @@ export default async function ForYou() {
           <div className="selected__details">
             <h2>{selectedBook.title}</h2>
             <p>{selectedBook.author}</p>
+            <Link
+              href={`/book/${selectedBook.id}`}
+              className="selected__listen"
+            >
+              <span className="selected__play">
+                <span className="selected__play-triangle"></span>
+              </span>
+
+              <BookDuration audioLink={selectedBook.audioLink} />
+            </Link>
           </div>
         </div>
       </section>

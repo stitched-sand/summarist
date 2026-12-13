@@ -11,44 +11,51 @@ import LoginModal from "./LoginModal";
 export default function AppLayout({ children }) {
   const pathname = usePathname();
   const [user, setUser] = useState(null);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
-  const hideAppLayout =
-    pathname === "/" || pathname === "/choose-plan";
-    const[showLoginModal, setShowLoginModal] = useState(false);
+  const hideAppLayout = pathname === "/" || pathname === "/choose-plan";
+  const [showLoginModal, setShowLoginModal] = useState(false);
 
-   useEffect(() => {
-  const unsubscribe = onAuthStateChanged(auth, (user) => {
-    setUser(user);
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      setUser(user);
 
-    if (user) {
-      setShowLoginModal(false);
-    }
-  });
+      if (user) {
+        setShowLoginModal(false);
+      }
+    });
 
-  return () => unsubscribe();
-}, []);
+    return () => unsubscribe();
+  }, []);
 
   if (hideAppLayout) {
     return children;
   }
 
   return (
-  <div className="app__layout">
-    <Sidebar
-      user={user}
-      onLoginClick={() => setShowLoginModal(true)}
-    />
-
-    <div className="app__main">
-      <SearchBar />
-      {children}
-    </div>
-
-    {showLoginModal && (
-      <LoginModal
-        onClose={() => setShowLoginModal(false)}
+    <div className="app__layout">
+      <Sidebar
+        user={user}
+        isOpen={isSidebarOpen}
+        onClose={() => setIsSidebarOpen(false)}
+        onLoginClick={() => setShowLoginModal(true)}
       />
-    )}
-  </div>
-);
+
+      <div className="app__main">
+        <SearchBar onMenuClick={() => setIsSidebarOpen(true)} />
+        {children}
+      </div>
+
+      {isSidebarOpen && (
+        <div
+          className="sidebar__overlay"
+          onClick={() => setIsSidebarOpen(false)}
+        ></div>
+      )}
+
+      {showLoginModal && (
+        <LoginModal onClose={() => setShowLoginModal(false)} />
+      )}
+    </div>
+  );
 }

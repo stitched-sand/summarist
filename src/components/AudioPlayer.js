@@ -65,7 +65,9 @@ export default function AudioPlayer({ audioLink, book }) {
       <audio
         ref={audioRef}
         src={audioLink}
+        preload="metadata"
         onLoadedMetadata={handleLoadedMetadata}
+        onDurationChange={handleLoadedMetadata}
         onTimeUpdate={handleTimeUpdate}
       />
       <div className="audio-player__controls">

@@ -1,10 +1,10 @@
 "use client";
 import { useState, useEffect } from "react";
-import { HiOutlineSearch, HiOutlineClock } from "react-icons/hi";
+import { HiOutlineSearch, HiOutlineClock, HiOutlineMenu } from "react-icons/hi";
 import BookDuration from "./BookDuration";
 import Link from "next/link";
 
-export default function SearchBar() {
+export default function SearchBar({ onMenuClick }) {
   const [searchTerm, setSearchTerm] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [searchResults, setSearchResults] = useState([]);
@@ -77,7 +77,16 @@ export default function SearchBar() {
             ))}
           </div>
         )}
-      </div>
+            </div>
+
+      <button
+        className="search__menu"
+        type="button"
+        aria-label="Open navigation menu"
+        onClick={onMenuClick}
+      >
+        <HiOutlineMenu />
+      </button>
     </header>
   );
 }
