@@ -43,10 +43,16 @@ export default function Sidebar({ user, isOpen, onClose, onLoginClick }) {
             <span>For you</span>
           </Link>
 
-          <button className="sidebar__link sidebar__link--disabled" disabled>
+          <Link
+            href="/library"
+            onClick={onClose}
+            className={`sidebar__link ${
+              pathname === "/library" ? "sidebar__link--active" : ""
+            }`}
+          >
             <HiOutlineBookmark />
             <span>My Library</span>
-          </button>
+          </Link>
 
           <button className="sidebar__link sidebar__link--disabled" disabled>
             <HiOutlinePencilAlt />
