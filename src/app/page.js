@@ -23,7 +23,7 @@ export default function Home() {
           <ul className="nav__list--wrapper">
             <li className="nav__list nav__list--login">
               <button
-                className="btn home__cta--btn"
+                className="btn nav__login--btn"
                 onClick={() => setIsLoginOpen(true)}
               >
                 Login

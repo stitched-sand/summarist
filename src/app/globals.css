@@ -78,6 +78,22 @@ button:disabled {
   justify-content: center;
 }
 
+.nav__login--btn {
+  background-color: #fff;
+  color: #032b41;
+  width: auto;
+  min-width: unset;
+  max-width: unset;
+  height: auto;
+  padding: 0;
+  border-radius: 0;
+}
+
+.nav__login--btn:hover:not(:disabled) {
+  background-color: #fff;
+  color: #2bd97c;
+}
+
 /* HOME */
 .section__title {
   font-size: 32px;
