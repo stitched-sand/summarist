@@ -1,6 +1,11 @@
 "use client";
 import { useState, useEffect } from "react";
-import { HiOutlineSearch, HiOutlineClock, HiOutlineMenu } from "react-icons/hi";
+import {
+  HiOutlineSearch,
+  HiOutlineClock,
+  HiOutlineMenu,
+  HiOutlineX,
+} from "react-icons/hi";
 import BookDuration from "./BookDuration";
 import Link from "next/link";
 
@@ -32,7 +37,7 @@ export default function SearchBar({ onMenuClick }) {
         const books = await response.json();
         setSearchResults(books);
       } catch (error) {
-        console.error("Failed t fetch book", error);
+        console.error("Failed to fetch book", error);
       } finally {
         setIsLoading(false);
       }
@@ -49,33 +54,45 @@ export default function SearchBar({ onMenuClick }) {
           value={searchTerm}
           onChange={(event) => setSearchTerm(event.target.value)}
         />
-        <button type="button" aria-label="Search">
-          <HiOutlineSearch />
+        <button
+          type="button"
+          aria-label={searchTerm.trim() ? "Clear search" : "Search"}
+          onClick={() => setSearchTerm("")}
+        >
+          {searchTerm.trim() ? <HiOutlineX /> : <HiOutlineSearch />}
         </button>
+
         {searchTerm.trim() !== "" && (
           <div className="search__dropdown">
-            {searchResults.map((book) => (
-              <Link
-                key={book.id}
-                href={`/book/${book.id}`}
-                className="search__result"
-              >
-                <div className="search__result--cover">
-                  <img src={book.imageLink} alt={book.title} />
-                </div>
-                <div className="search__result--info">
-                  <div className="search__result--title">{book.title}</div>
-                  <div className="search__result--author">{book.author}</div>
-                  <div className="search__result--duration">
-                    <HiOutlineClock />
-                    <BookDuration audioLink={book.audioLink} />
+            {isLoading || debouncedSearch.trim() !== searchTerm.trim() ? (
+              <div className="search__empty">Searching...</div>
+            ) : searchResults.length === 0 ? (
+              <div className="search__empty">No books found</div>
+            ) : (
+              searchResults.map((book) => (
+                <Link
+                  key={book.id}
+                  href={`/book/${book.id}`}
+                  className="search__result"
+                  onClick={() => setSearchTerm("")}
+                >
+                  <div className="search__result--cover">
+                    <img src={book.imageLink} alt={book.title} />
                   </div>
-                </div>
-              </Link>
-            ))}
+                  <div className="search__result--info">
+                    <div className="search__result--title">{book.title}</div>
+                    <div className="search__result--author">{book.author}</div>
+                    <div className="search__result--duration">
+                      <HiOutlineClock />
+                      <BookDuration audioLink={book.audioLink} />
+                    </div>
+                  </div>
+                </Link>
+              ))
+            )}
           </div>
         )}
-            </div>
+      </div>
 
       <button
         className="search__menu"
