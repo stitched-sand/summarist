@@ -1370,6 +1370,35 @@ button:disabled {
   border-radius: 3px;
 }
 
+/* LIBRARY PAGE */
+
+.library {
+  padding: 40px;
+  min-height: 100%;
+}
+
+.library__message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 500px;
+}
+
+.library__message h2 {
+  color: #032b41;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.library__message p {
+  color: #6b757b;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
 /* CHOOSE PLAN PAGE */
 
 /* PRICING HERO */
