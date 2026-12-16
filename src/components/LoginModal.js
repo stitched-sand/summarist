@@ -1,5 +1,4 @@
 import {
-  signInAnonymously,
   GoogleAuthProvider,
   signInWithPopup,
   signInWithEmailAndPassword,
@@ -16,7 +15,12 @@ export default function LoginModal({ onClose, onLoginSuccess }) {
 
   const handleGuestLogin = async () => {
     try {
-      const userCredential = await signInAnonymously(auth);
+      const userCredential = await signInWithEmailAndPassword(
+        auth,
+        "guest@summarist.com",
+        "guest1234",
+      );
+
       onLoginSuccess?.(userCredential.user);
       onClose();
     } catch (error) {
