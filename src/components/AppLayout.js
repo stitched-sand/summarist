@@ -15,6 +15,7 @@ export default function AppLayout({ children }) {
 
   const hideAppLayout = pathname === "/" || pathname === "/choose-plan";
   const [showLoginModal, setShowLoginModal] = useState(false);
+  const [fontSize, setFontSize] = useState(16);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
@@ -39,11 +40,20 @@ export default function AppLayout({ children }) {
         isOpen={isSidebarOpen}
         onClose={() => setIsSidebarOpen(false)}
         onLoginClick={() => setShowLoginModal(true)}
+        fontSize={fontSize}
+        setFontSize={setFontSize}
       />
 
       <div className="app__main">
         <SearchBar onMenuClick={() => setIsSidebarOpen(true)} />
-        {children}
+        {children &&
+          (pathname.startsWith("/player/") ? (
+            <div style={{ "--reading-font-size": `${fontSize}px` }}>
+              {children}
+            </div>
+          ) : (
+            children
+          ))}
       </div>
 
       {isSidebarOpen && (

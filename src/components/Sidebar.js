@@ -13,7 +13,14 @@ import {
   HiOutlineLogout,
 } from "react-icons/hi";
 
-export default function Sidebar({ user, isOpen, onClose, onLoginClick }) {
+export default function Sidebar({
+  user,
+  isOpen,
+  onClose,
+  onLoginClick,
+  fontSize,
+  setFontSize,
+}) {
   const pathname = usePathname();
 
   const handleLogout = async () => {
@@ -64,6 +71,50 @@ export default function Sidebar({ user, isOpen, onClose, onLoginClick }) {
             <span>Search</span>
           </button>
         </div>
+
+        {pathname.startsWith("/player/") && (
+          <div className="sidebar__font-size">
+            <button
+              className={`sidebar__font-size-button ${
+                fontSize === 16 ? "sidebar__font-size--active" : ""
+              }`}
+              onClick={() => setFontSize(16)}
+              aria-label="Small text"
+            >
+              Aa
+            </button>
+
+            <button
+              className={`sidebar__font-size-button ${
+                fontSize === 18 ? "sidebar__font-size--active" : ""
+              }`}
+              onClick={() => setFontSize(18)}
+              aria-label="Medium text"
+            >
+              Aa
+            </button>
+
+            <button
+              className={`sidebar__font-size-button ${
+                fontSize === 20 ? "sidebar__font-size--active" : ""
+              }`}
+              onClick={() => setFontSize(20)}
+              aria-label="Large text"
+            >
+              Aa
+            </button>
+
+            <button
+              className={`sidebar__font-size-button ${
+                fontSize === 22 ? "sidebar__font-size--active" : ""
+              }`}
+              onClick={() => setFontSize(22)}
+              aria-label="Extra large text"
+            >
+              Aa
+            </button>
+          </div>
+        )}
 
         <div className="sidebar__nav--bottom">
           <Link
