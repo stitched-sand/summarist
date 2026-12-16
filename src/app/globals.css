@@ -916,6 +916,10 @@ button:disabled {
   flex-direction: column;
 }
 
+.sidebar__nav--bottom {
+  margin-bottom: 42px;
+}
+
 .sidebar__link {
   height: 60px;
   display: flex;
@@ -1715,7 +1719,7 @@ button:disabled {
   display: flex;
   align-items: center;
   gap: 16px;
-  margin: 18px 0 20px;
+  margin: 8px 0;
   padding-left: 32px;
 }
 
@@ -2352,13 +2356,15 @@ button:disabled {
     max-width: 230px;
   }
 
-  .sidebar__nav {
-    height: calc(100vh - 100px);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    overflow-y: auto;
-  }
+ .sidebar__nav {
+  height: calc(100vh - 100px);
+  box-sizing: border-box;
+  padding-bottom: 90px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: auto;
+}
 
   .sidebar__nav--top,
   .sidebar__nav--bottom {
