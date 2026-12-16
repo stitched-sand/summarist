@@ -4,6 +4,7 @@ import {
   HiOutlineBookOpen,
   HiOutlineMicrophone,
   HiOutlineBookmark,
+  HiBookmark,
 } from "react-icons/hi";
 import LoginModal from "./LoginModal";
 import { useRouter } from "next/navigation";
@@ -15,6 +16,7 @@ export default function BookActions({ bookId, subscriptionRequired }) {
   const [user, setUser] = useState(null);
   const [authChecked, setAuthChecked] = useState(false);
   const router = useRouter();
+  const [isSaved, setIsSaved] = useState(false);
 
   useEffect(() => {
   const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
@@ -31,6 +33,16 @@ export default function BookActions({ bookId, subscriptionRequired }) {
 
     if (user) {
       router.push(`/player/${bookId}`)
+    } else {
+      setShowLoginModal(true);
+    }
+  }
+
+  function handleLibraryAction() {
+    if (!authChecked) return;
+
+    if (user) {
+      setIsSaved((prev) => !prev);
     } else {
       setShowLoginModal(true);
     }
@@ -56,10 +68,12 @@ export default function BookActions({ bookId, subscriptionRequired }) {
       </div>
       <button
         className="book__library--button"
-        onClick={() => setShowLoginModal(true)}
+        onClick={handleLibraryAction}
       >
-        <HiOutlineBookmark />
-        <span>Add title to My Library</span>
+        {isSaved ? <HiBookmark /> : <HiOutlineBookmark />}
+        <span>
+          {isSaved ? "Saved in My Library" : "Add title to My Library"}
+        </span>
       </button>
 
       {showLoginModal && (
