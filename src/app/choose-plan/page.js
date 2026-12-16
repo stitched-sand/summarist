@@ -1,12 +1,26 @@
 "use client";
 import { PiFileTextFill, PiPlantFill, PiHandshakeFill } from "react-icons/pi";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { onAuthStateChanged } from "firebase/auth";
+import { auth } from "../../lib/firebase";
 import LoginModal from "../../components/LoginModal";
 
 export default function ChoosePlan() {
   const [selectedPlan, setSelectedPlan] = useState("monthly");
   const [openFaq, setOpenFaq] = useState(null);
   const [showLoginModal, setShowLoginModal] = useState(false);
+
+  const [user, setUser] = useState(null);
+  const [authChecked, setAuthChecked] = useState(false);
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
+      setAuthChecked(true);
+    });
+    return () => unsubscribe();
+  }, []);
+
   const ctaText =
     selectedPlan === "yearly"
       ? "Start your free 7-day trial"
@@ -60,7 +74,15 @@ export default function ChoosePlan() {
           <div className="pricing__cta-wrap">
             <button
               className="pricing__cta"
-              onClick={() => setShowLoginModal(true)}
+              onClick={() => {
+                if (!authChecked) return;
+
+                if (user) {
+                  handleLoginSuccess(user);
+                } else {
+                  setShowLoginModal(true);
+                }
+              }}
             >
               {ctaText}
             </button>{" "}
